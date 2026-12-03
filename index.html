@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حملاتي — لوحة الإعلانات و ROAS</title>
+<meta name="description" content="حملاتي: لوحة تحكم لحملاتك على ميتا وتيك توك وجوجل وسناب — ميزانية، مصروف، إيراد، ROAS محسوب، وتوزيع ميزانية مقترح.">
+<meta name="theme-color" content="#070a11">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230b1018'/%3E%3Cpath d='M14 46V26M26 46V14M38 46V32M50 46v-6' stroke='%23a9b4ff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{
+  --bg:#070a11;
+  --panel:#0e1420;
+  --panel2:#121a28;
+  --line:rgba(255,255,255,.075);
+  --line2:rgba(255,255,255,.14);
+  --ink:#eaeef7;
+  --ink2:#a6b2c6;
+  --ink3:#6d7a90;
+  --gold:#d9b25f;
+  --gold2:#f4d78a;
+  --indigo:#7c8cff;
+  --indigo2:#a9b4ff;
+  --cyan:#38d6c4;
+  --rose:#f2626b;
+  --amber:#f0a33a;
+  --meta:#5aa9ff;
+  --tiktok:#3ad6c8;
+  --google:#f0a33a;
+  --snap:#f2d24b;
+  --r-lg:20px;
+  --r-md:14px;
+  --shadow:0 24px 60px -30px rgba(0,0,0,.92), 0 1px 0 rgba(255,255,255,.03) inset;
+  --head:"Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --body:"Noto Sans Arabic","Noto Kufi Arabic","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--body);color:var(--ink);font-size:15px;line-height:1.7;min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1000px 560px at 88% -6%, rgba(124,140,255,.16), transparent 60%),
+    radial-gradient(820px 480px at 6% 2%, rgba(56,214,196,.10), transparent 58%),
+    radial-gradient(760px 700px at 60% 116%, rgba(217,178,95,.07), transparent 62%),
+    linear-gradient(180deg,#0b1120,#080c14 42%,#05080d);
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:58px 58px;mask-image:radial-gradient(circle at 50% 18%,#000 0%,transparent 76%)}
+.wrap{position:relative;z-index:1;max-width:1480px;margin:0 auto;padding:22px 26px 80px}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+::selection{background:rgba(124,140,255,.3)}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:2px;border-radius:6px}
+.num{font-variant-numeric:tabular-nums}
+
+/* top */
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 18px;border:1px solid var(--line);border-radius:var(--r-lg);
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(150deg,#1a2233,#0b1018);border:1px solid rgba(124,140,255,.45);box-shadow:0 10px 26px -14px rgba(124,140,255,.8)}
+.mark svg{width:26px;height:26px}
+.brand h1{margin:0;font-family:var(--head);font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-.2px}
+.brand p{margin:1px 0 0;font-size:12px;color:var(--ink3)}
+.top .spacer{flex:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font-size:12px;color:var(--ink2);
+  border:1px solid var(--line);background:rgba(255,255,255,.03);white-space:nowrap}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.chip.gold{color:var(--gold2);border-color:rgba(217,178,95,.38);background:rgba(217,178,95,.09)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;border-radius:12px;font-weight:700;font-size:14px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.045);transition:.18s;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.09);transform:translateY(-1px)}
+.btn svg{width:16px;height:16px}
+.btn.gold{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#221a09;border-color:rgba(255,255,255,.22);box-shadow:0 14px 30px -16px rgba(217,178,95,.9)}
+.btn.indigo{background:linear-gradient(160deg,var(--indigo2),var(--indigo));color:#0c1024;border-color:rgba(255,255,255,.2);box-shadow:0 14px 30px -16px rgba(124,140,255,.95)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:10px}
+.btn.danger{color:#ffc9cc;border-color:rgba(242,98,107,.4);background:rgba(242,98,107,.10)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+
+.seg{display:inline-flex;padding:3px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);gap:2px}
+.seg button{padding:7px 14px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--ink3);transition:.15s}
+.seg button[aria-pressed="true"]{background:linear-gradient(160deg,rgba(124,140,255,.28),rgba(124,140,255,.12));color:#dfe4ff;
+  box-shadow:0 0 0 1px rgba(124,140,255,.35) inset}
+.seg button:hover{color:var(--ink)}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.kpi{position:relative;overflow:hidden;padding:15px 16px 12px;border-radius:var(--r-md);border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.012))}
+.kpi .k{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink3)}
+.kpi .k svg{width:14px;height:14px;color:var(--c,var(--indigo))}
+.kpi .v{font-family:var(--head);font-size:25px;font-weight:800;margin-top:3px;letter-spacing:-.6px}
+.kpi .v small{font-family:var(--body);font-size:12px;color:var(--ink3);font-weight:600;margin-inline-start:4px}
+.kpi .d{display:flex;align-items:center;gap:5px;font-size:11.5px;margin-top:2px;color:var(--ink3)}
+.kpi .d b{font-weight:700}
+.kpi .d.up b{color:#6fe6c3}
+.kpi .d.down b{color:#ff9ea4}
+.kpi .spark{position:absolute;inset-inline-end:10px;top:12px;width:74px;height:28px;opacity:.85}
+
+/* panels */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin-top:16px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));
+  box-shadow:var(--shadow);overflow:hidden}
+.panel-h{display:flex;align-items:center;gap:10px;padding:15px 18px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.16)}
+.panel-h>svg{flex:0 0 auto}
+.panel-h h2{margin:0;font-family:var(--head);font-size:14px;font-weight:800}
+.panel-h .spacer{flex:1}
+.panel-h .note{font-size:11.5px;color:var(--ink3)}
+.panel-b{padding:16px 18px}
+
+/* chart */
+.chartwrap{position:relative}
+.chartwrap svg{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2);padding:0 18px 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.tip{position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-115%);transition:opacity .12s;
+  background:linear-gradient(160deg,#1a2333,#111826);border:1px solid var(--line2);border-radius:11px;padding:9px 12px;
+  font-size:11.5px;box-shadow:0 18px 40px -18px #000;white-space:nowrap;z-index:5}
+.tip b{display:block;font-size:12px;margin-bottom:3px;color:var(--ink)}
+.tip .r{display:flex;justify-content:space-between;gap:14px}
+.tip .r i{width:7px;height:7px;border-radius:2px;display:inline-block;margin-inline-end:5px}
+
+/* donut + platform rows */
+.donutbox{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.donutbox svg{width:150px;height:150px;flex:0 0 auto}
+.plist{flex:1;min-width:150px;display:flex;flex-direction:column;gap:9px}
+.prow{display:flex;align-items:center;gap:9px;font-size:12.5px}
+.prow i{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+.prow .nm{color:var(--ink2)}
+.prow .vl{margin-inline-start:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.prow .pc{color:var(--ink3);font-size:11.5px;width:42px;text-align:end;font-variant-numeric:tabular-nums}
+
+/* table */
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{text-align:start;font-size:11.5px;color:var(--ink3);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);
+  white-space:nowrap;background:rgba(0,0,0,.18);position:sticky;top:0}
+thead th.sortable{cursor:pointer;user-select:none}
+thead th.sortable:hover{color:var(--ink)}
+thead th .ar{opacity:.5;font-size:9px;margin-inline-start:3px}
+tbody td{padding:12px;border-bottom:1px solid rgba(255,255,255,.045);vertical-align:middle}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+.cname{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.cname .pf{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:10px;font-weight:800;flex:0 0 auto}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);white-space:nowrap}
+.status.on{color:#7cf0cf;border-color:rgba(56,214,196,.4);background:rgba(56,214,196,.1)}
+.status.off{color:#ffb3b8;border-color:rgba(242,98,107,.36);background:rgba(242,98,107,.1)}
+.status i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.roas{font-weight:800;font-variant-numeric:tabular-nums}
+.roas.good{color:#6fe6c3}
+.roas.mid{color:var(--gold2)}
+.roas.bad{color:#ff9ea4}
+.rowacts{display:flex;gap:6px;justify-content:flex-end}
+.iconbtn{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);color:var(--ink2);transition:.15s}
+.iconbtn:hover{background:rgba(255,255,255,.1);color:var(--ink)}
+.iconbtn svg{width:14px;height:14px}
+.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.1)}
+.filters .seg button{padding:6px 11px;font-size:12px}
+
+/* alerts */
+.alerts{display:flex;flex-direction:column;gap:9px;padding:14px 16px}
+.alert{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.022);font-size:12.5px}
+.alert .ai{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line2)}
+.alert .ai svg{width:14px;height:14px}
+.alert .at{font-weight:700;font-size:12.5px;margin-bottom:1px}
+.alert .ad{color:var(--ink2);font-size:12px;line-height:1.6}
+.alert.good{border-color:rgba(56,214,196,.28);background:rgba(56,214,196,.06)}
+.alert.good .ai{color:#7cf0cf;border-color:rgba(56,214,196,.35);background:rgba(56,214,196,.1)}
+.alert.warn{border-color:rgba(240,163,58,.28);background:rgba(240,163,58,.06)}
+.alert.warn .ai{color:var(--amber);border-color:rgba(240,163,58,.35);background:rgba(240,163,58,.1)}
+.alert.bad{border-color:rgba(242,98,107,.3);background:rgba(242,98,107,.06)}
+.alert.bad .ai{color:#ff9ea4;border-color:rgba(242,98,107,.35);background:rgba(242,98,107,.1)}
+.alert.info{border-color:rgba(124,140,255,.3);background:rgba(124,140,255,.06)}
+.alert.info .ai{color:var(--indigo2);border-color:rgba(124,140,255,.35);background:rgba(124,140,255,.1)}
+
+/* budget allocator */
+.alloc{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.alloc .big{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.alloc .big input{width:130px;padding:9px 12px;border-radius:10px;border:1px solid var(--line2);background:rgba(0,0,0,.34);color:var(--ink);
+  font-weight:800;font-size:15px;text-align:center}
+.slider{display:flex;flex-direction:column;gap:5px}
+.slider .hd{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2)}
+.slider .hd i{width:8px;height:8px;border-radius:3px}
+.slider .hd .v{margin-inline-start:auto;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.slider .hd .pc{font-size:11px;color:var(--ink3);width:38px;text-align:end}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:99px;background:rgba(255,255,255,.12);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:linear-gradient(160deg,#fff,#c9d2ff);
+  border:2px solid #5b6bd8;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.proj div{font-size:11.5px;color:var(--ink3)}
+.proj b{display:block;font-family:var(--head);font-size:17px;color:var(--ink);margin-top:2px}
+.proj b small{font-family:var(--body);font-size:11px;color:var(--ink3);font-weight:600}
+
+/* budget pacing bar */
+.pace{padding:0 18px 16px}
+.pace .hd{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink3);margin-bottom:6px}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
+.bar>span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--indigo),var(--cyan))}
+.bar.over>span{background:linear-gradient(90deg,var(--amber),var(--rose))}
+
+/* modal */
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(4,6,10,.74);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:20px}
+.scrim.open{display:flex;animation:fade .18s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{width:min(600px,100%);max-height:min(88vh,880px);overflow:auto;border-radius:22px;border:1px solid var(--line2);
+  background:linear-gradient(180deg,#131b28,#0c1219);box-shadow:0 40px 90px -30px #000;animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.sheet-h{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;
+  background:linear-gradient(180deg,#141d2a,#111823);z-index:2}
+.sheet-h h3{margin:0;font-family:var(--head);font-size:16px;font-weight:800}
+.sheet-h .spacer{flex:1}
+.sheet-b{padding:20px;display:flex;flex-direction:column;gap:15px}
+.sheet-f{padding:16px 20px;border-top:1px solid var(--line);display:flex;gap:10px;position:sticky;bottom:0;background:linear-gradient(0deg,#0d131b,#111823)}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:12px;color:var(--ink2);font-weight:700}
+.field .hint{font-size:11.5px;color:var(--ink3)}
+.inp{width:100%;padding:11px 13px;border-radius:11px;border:1px solid var(--line2);background:rgba(0,0,0,.32);color:var(--ink);transition:.15s}
+.inp:focus{outline:none;border-color:rgba(124,140,255,.75);box-shadow:0 0 0 3px rgba(124,140,255,.16)}
+select.inp{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a6b2c6' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat:no-repeat;background-position:left 12px center;background-size:16px;padding-right:13px;padding-left:38px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+
+/* toast */
+.toasts{position:fixed;inset-inline-start:20px;bottom:20px;z-index:80;display:flex;flex-direction:column;gap:9px}
+.toast{padding:12px 16px;border-radius:12px;border:1px solid rgba(124,140,255,.4);background:linear-gradient(160deg,#1a2333,#121826);
+  box-shadow:0 20px 40px -20px #000;font-size:13px;display:flex;align-items:center;gap:9px;animation:slideIn .25s ease;transition:.3s}
+.toast svg{width:15px;height:15px;color:var(--indigo2);flex:0 0 auto}
+@keyframes slideIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+
+@media (max-width:1180px){
+  .grid{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:680px){
+  .wrap{padding:14px 13px 60px}
+  .top{padding:12px;gap:10px}
+  .brand h1{font-size:17px}
+  .kpis{gap:10px}
+  .kpi{padding:12px}
+  .kpi .v{font-size:20px}
+  .kpi .spark{display:none}
+  .row2{grid-template-columns:1fr}
+  .panel-b{padding:13px}
+  .filters{padding:10px 12px}
+  .top .chip{display:none}
+  .proj{grid-template-columns:1fr}
+  .panel-h{flex-wrap:wrap;row-gap:4px}
+  .panel-h .note{font-size:11px}
+  .tblwrap{overflow:visible}
+  table,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tbody tr{border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin:0 12px 10px;background:rgba(255,255,255,.025)}
+  tbody tr:hover{background:rgba(255,255,255,.04)}
+  tbody td{border:0;padding:3px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px}
+  tbody td::before{content:attr(data-label);color:var(--ink3);font-size:11.5px;font-weight:600}
+  tbody td.c1{display:block;padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.06)}
+  tbody td.c1::before{display:none}
+  tbody td.acts-cell{border-top:1px solid rgba(255,255,255,.06);margin-top:6px;padding-top:9px}
+  tbody td.acts-cell::before{display:none}
+  tbody td.acts-cell .rowacts{justify-content:flex-start;gap:8px}
+  .cname{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#a9b4ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 20V9M10 20V4M16 20v-7M22 20h-2" stroke="#a9b4ff"/>
+          <path d="M2 20h20" stroke="rgba(217,178,95,.7)" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <div>
+        <h1>حملاتي</h1>
+        <p>لوحة تحكم الإعلانات و العائد على الإنفاق</p>
+      </div>
+    </div>
+    <span class="chip"><span class="dot"></span> بيانات محفوظة على جهازك</span>
+    <span class="chip gold">أرقام تجريبية للتجربة</span>
+    <div class="spacer"></div>
+    <div class="seg" id="rangeSeg" role="group" aria-label="المدة">
+      <button data-days="7">٧ أيام</button>
+      <button data-days="14">١٤ يوم</button>
+      <button data-days="30">٣٠ يوم</button>
+    </div>
+    <button class="btn gold" id="btnNew">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      حملة جديدة
+    </button>
+  </header>
+
+  <section class="kpis" id="kpis" aria-label="المؤشرات"></section>
+
+  <div class="grid">
+    <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+      <section class="panel">
+        <div class="panel-h">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#7c8cff" stroke-width="1.8" stroke-linecap="round"><path d="M3 17l5-6 4 3 5-7 4 4"/></svg>
+          <h2>المصروف والإيراد يوم بيوم</h2>
+          <div class="spacer"></div>
+          <span class="note" id="chartNote">—</span>
+        </div>
+        <div class="chartwrap" id="chartWrap"><div class="tip" id="tip"></div></div>
+        <div class="legend">
+          <span><i style="background:linear-gradient(180deg,#a9b4ff,#7c8cff)"></i> المصروف</span>
+          <span><i style="background:linear-gradient(180deg,#7cf0cf,#38d6c4)"></i> الإيراد</span>
+          <span style="color:var(--ink3)">مرّر على اليوم لعرض الأرقام</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-h">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#7c8cff" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <h2>الحملات</h2>
+          <div class="spacer"></div>
+          <span class="note" id="campCount">—</span>
+        </div>
+        <div class="filters">
+          <div class="seg" id="statusSeg" role="group" aria-label="الحالة">
+            <button data-st="all">الكل</button>
+            <button data-st="active">شغّالة</button>
+            <button data-st="paused">موقوفة</button>
+          </div>
+          <select class="inp" id="platFilter" style="width:auto;min-width:150px;padding:7px 12px;font-size:12.5px">
+            <option value="all">كل المنصات</option>
+            <option value="meta">ميتا</option>
+            <option value="tiktok">تيك توك</option>
+            <option value="google">جوجل</option>
+            <option value="snap">سناب شات</option>
+          </select>
+          <div class="spacer" style="flex:1"></div>
+          <span class="note" id="filterNote"></span>
+        </div>
+        <div class="tblwrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="name">الحملة<span class="ar">▲▼</span></th>
+                <th>المنصة</th>
+                <th>الحالة</th>
+                <th class="sortable" data-sort="spend">المصروف<span class="ar">▲▼</span></th>
+                <th class="sortable" data-sort="revenue">الإيراد<span class="ar">▲▼</span></th>
+                <th class="sortable" data-sort="roas">ROAS<span class="ar">▲▼</span></th>
+                <th class="sortable" data-sort="conv">التحويلات<span class="ar">▲▼</span></th>
+                <th class="sortable" data-sort="cpa">تكلفة التحويل<span class="ar">▲▼</span></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="crows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <aside style="display:flex;flex-direction:column;gap:16px;min-width:0">
+      <section class="panel">
+        <div class="panel-h">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#38d6c4" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg>
+          <h2>توزيع المصروف</h2>
+          <div class="spacer"></div>
+          <span class="note">حسب المنصة</span>
+        </div>
+        <div class="panel-b donutbox" id="donutBox"></div>
+        <div class="pace" id="paceBox"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-h">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#f0a33a" stroke-width="1.8" stroke-linecap="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>
+          <h2>محتاجة تدخّل منك</h2>
+          <div class="spacer"></div>
+          <span class="note" id="alertCount">—</span>
+        </div>
+        <div class="alerts" id="alerts"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-h">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#d9b25f" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          <h2>توزيع الميزانية المقترح</h2>
+        </div>
+        <div class="alloc">
+          <div class="big">
+            <span style="font-size:12.5px;color:var(--ink2)">ميزانية الشهر</span>
+            <input id="allocBudget" type="number" min="0" step="1000" inputmode="numeric">
+            <span style="font-size:12px;color:var(--ink3)">ج.م</span>
+            <div class="spacer" style="flex:1"></div>
+            <button class="btn sm ghost" id="allocReset">اقتراح تاني</button>
+          </div>
+          <div id="sliders" style="display:flex;flex-direction:column;gap:11px"></div>
+          <div class="proj">
+            <div>إيراد متوقع<b id="projRev">—</b></div>
+            <div>ROAS متوقع<b id="projRoas">—</b></div>
+          </div>
+          <div class="field"><div class="hint" id="allocHint">التوزيع محسوب على أداء المنصات في المدة المختارة.</div></div>
+          <button class="btn indigo" id="allocApply">اعتمد التوزيع</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sheet-h"><h3 id="sheetTitle">—</h3><div class="spacer"></div>
+      <button class="iconbtn" id="sheetClose" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="sheet-b" id="sheetBody"></div>
+    <div class="sheet-f" id="sheetFoot"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* ==========================================================
+   حملاتي — لوحة تحكم الإعلانات و ROAS
+   كل الأرقام تجريبية ومحفوظة على جهازك، ولا تتصل بأي منصة إعلانية.
+   ========================================================== */
+(function () {
+  "use strict";
+  var KEY = "ads.state.v1";
+
+  var PLATFORMS = {
+    meta: { name: "ميتا", short: "M", color: "#5aa9ff", cpc: 1.9, ctr: 0.021, aov: 430 },
+    tiktok: { name: "تيك توك", short: "T", color: "#3ad6c8", cpc: 1.2, ctr: 0.017, aov: 360 },
+    google: { name: "جوجل", short: "G", color: "#f0a33a", cpc: 2.6, ctr: 0.038, aov: 520 },
+    snap: { name: "سناب شات", short: "S", color: "#f2d24b", cpc: 0.9, ctr: 0.012, aov: 300 }
+  };
+  var PKEYS = Object.keys(PLATFORMS);
+
+  var SEED = [
+    { id: "c1", name: "عروض الشتاء — الكولكشن الجديد", platform: "meta", status: "active", budget: 450, roas: 3.6 },
+    { id: "c2", name: "ريتارجتنج — سلة متروكة", platform: "meta", status: "active", budget: 300, roas: 5.4 },
+    { id: "c3", name: "فيديو المنتج — تيك توك", platform: "tiktok", status: "active", budget: 260, roas: 4.5 },
+    { id: "c4", name: "بحث نية شراء — جوجل", platform: "google", status: "active", budget: 380, roas: 6.2 },
+    { id: "c5", name: "وعي بالعلامة — سناب", platform: "snap", status: "active", budget: 170, roas: 1.3 },
+    { id: "c6", name: "تسوّق جوجل (قديمة)", platform: "google", status: "paused", budget: 200, roas: 2.1, stopped: 12 }
+  ];
+
+  /* ---------- مولّد أرقام ثابت (نفس البيانات في كل فتح) ---------- */
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function dayKey(d) {
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+
+  function buildSeries(c, rnd) {
+    var out = [], today = new Date(); today.setHours(0, 0, 0, 0);
+    var p = PLATFORMS[c.platform];
+    for (var i = 59; i >= 0; i--) {
+      var d = new Date(today.getTime() - i * 86400000);
+      var stopped = c.stopped != null && i < c.stopped;
+      var active = c.status === "active" && !stopped;
+      var dow = d.getDay();
+      var weekend = (dow === 5 || dow === 6) ? 1.12 : 1;
+      var wave = 0.9 + 0.22 * Math.sin((59 - i) / 5.5);
+      var spend = active ? Math.round(c.budget * (0.84 + rnd() * 0.3) * weekend) : 0;
+      var rev = Math.round(spend * c.roas * (0.8 + rnd() * 0.42) * wave);
+      var conv = rev ? Math.max(0, Math.round(rev / p.aov)) : 0;
+      var clk = spend ? Math.round(spend / p.cpc) : 0;
+      var imp = clk ? Math.round(clk / (p.ctr * (0.85 + rnd() * 0.3))) : 0;
+      out.push({ d: dayKey(d), t: d.getTime(), spend: spend, rev: rev, conv: conv, clk: clk, imp: imp });
+    }
+    return out;
+  }
+
+  function makeState() {
+    var rnd = mulberry32(20261203);
+    return {
+      days: 30,
+      monthBudget: 60000,
+      allocation: null,
+      sort: { k: "spend", dir: -1 },
+      filter: { st: "all", plat: "all" },
+      campaigns: SEED.map(function (s) {
+        var c = { id: s.id, name: s.name, platform: s.platform, status: s.status, budget: s.budget, roas: s.roas, stopped: s.stopped };
+        c.series = buildSeries(c, rnd);
+        return c;
+      })
+    };
+  }
+
+  var S = load();
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) { var d = JSON.parse(raw); if (d && d.campaigns && d.campaigns.length) return d; }
+    } catch (e) { }
+    return makeState();
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+
+  /* ---------- أدوات ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  function arNum(n) { return String(n).replace(/\d/g, function (d) { return AR[+d]; }); }
+  function n0(n) { return Math.round(Number(n) || 0).toLocaleString("en-US"); }
+  function n1(n) { var v = Number(n) || 0; return (Math.round(v * 10) / 10).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  function n2(n) { var v = Number(n) || 0; return (Math.round(v * 100) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function kfmt(n) {
+    n = Math.round(Number(n) || 0);
+    if (Math.abs(n) >= 1000000) return (Math.round(n / 100000) / 10) + "م";
+    if (Math.abs(n) >= 1000) return (Math.round(n / 100) / 10) + "ألف";
+    return String(n);
+  }
+  function pct(n) { return n0(n) + "٪"; }
+  function clock() { var d = new Date(); function p(x) { return (x < 10 ? "0" : "") + x; } return p(d.getHours()) + ":" + p(d.getMinutes()); }
+  function toast(msg) {
+    var t = document.createElement("div");
+    t.className = "toast";
+    t.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4.5 12.5l5 5L20 6.5"/></svg><span>' + esc(msg) + "</span>";
+    document.getElementById("toasts").appendChild(t);
+    setTimeout(function () { t.style.opacity = "0"; t.style.transform = "translateY(6px)"; }, 2500);
+    setTimeout(function () { t.remove(); }, 3000);
+  }
+  function inRange(c, days, offset) {
+    // offset 0 = آخر days يوم، offset 1 = المدة اللي قبلها
+    var arr = c.series.slice(-(days * (offset + 1)));
+    return offset === 0 ? arr.slice(-days) : arr.slice(0, Math.max(0, arr.length - days));
+  }
+  function sum(arr, k) { var t = 0; for (var i = 0; i < arr.length; i++) t += arr[i][k] || 0; return t; }
+
+  function metrics(c, days, offset) {
+    var a = inRange(c, days, offset || 0);
+    var spend = sum(a, "spend"), rev = sum(a, "rev"), conv = sum(a, "conv"), clk = sum(a, "clk"), imp = sum(a, "imp");
+    return {
+      spend: spend, rev: rev, conv: conv, clk: clk, imp: imp,
+      roas: spend ? rev / spend : 0,
+      cpa: conv ? spend / conv : 0,
+      ctr: imp ? clk / imp : 0,
+      cpm: imp ? spend / imp * 1000 : 0,
+      aov: conv ? rev / conv : 0
+    };
+  }
+  function totals(days, offset) {
+    var t = { spend: 0, rev: 0, conv: 0, clk: 0, imp: 0 };
+    S.campaigns.forEach(function (c) {
+      var m = metrics(c, days, offset || 0);
+      t.spend += m.spend; t.rev += m.rev; t.conv += m.conv; t.clk += m.clk; t.imp += m.imp;
+    });
+    t.roas = t.spend ? t.rev / t.spend : 0;
+    t.cpa = t.conv ? t.spend / t.conv : 0;
+    t.ctr = t.imp ? t.clk / t.imp : 0;
+    t.cpm = t.imp ? t.spend / t.imp * 1000 : 0;
+    t.aov = t.conv ? t.rev / t.conv : 0;
+    return t;
+  }
+  function dailyTotals(days) {
+    var out = [];
+    for (var i = days - 1; i >= 0; i--) {
+      var s = 0, r = 0;
+      S.campaigns.forEach(function (c) {
+        var row = c.series[c.series.length - 1 - i];
+        if (row) { s += row.spend; r += row.rev; }
+      });
+      var ref = S.campaigns[0] ? S.campaigns[0].series[S.campaigns[0].series.length - 1 - i] : null;
+      out.push({ key: ref ? ref.d : "", t: ref ? ref.t : 0, spend: s, rev: r });
+    }
+    return out;
+  }
+  function platTotals(days) {
+    var out = {};
+    PKEYS.forEach(function (k) { out[k] = { spend: 0, rev: 0, conv: 0, clk: 0, imp: 0 }; });
+    S.campaigns.forEach(function (c) {
+      var m = metrics(c, days, 0), o = out[c.platform];
+      o.spend += m.spend; o.rev += m.rev; o.conv += m.conv; o.clk += m.clk; o.imp += m.imp;
+    });
+    PKEYS.forEach(function (k) { out[k].roas = out[k].spend ? out[k].rev / out[k].spend : 0; });
+    return out;
+  }
+  function roasClass(r) { return r >= 3 ? "good" : r >= 1.8 ? "mid" : "bad"; }
+  var MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+  function dateLabel(key) {
+    var p = String(key).split("-");
+    if (p.length < 3) return key;
+    return (+p[2]) + " " + MONTHS[+p[1] - 1];
+  }
+  function sparkPath(vals, w, h) {
+    if (!vals.length) return "";
+    var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals), rng = (mx - mn) || 1;
+    return vals.map(function (v, i) {
+      var x = (i / Math.max(1, vals.length - 1)) * w;
+      var y = h - ((v - mn) / rng) * (h - 3) - 1.5;
+      return (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+    }).join(" ");
+  }
+
+  var ICONS = {
+    wallet: '<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="M16.5 12.5h1.5"/>',
+    cash: '<path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 3 5 3 5 1.1 5 3-2.2 3-5 3-5-1.1-5-3"/>',
+    roas: '<path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/>',
+    conv: '<path d="M20 6L9 17l-5-5"/>',
+    cpa: '<path d="M12 3v18"/><path d="M6 8h9a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h8"/>',
+    ctr: '<path d="M4 4l7 16 2.4-6.6L20 11z"/>',
+    cpm: '<circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/>',
+    aov: '<path d="M6 7h12l1.5 13h-15z"/><path d="M9 7a3 3 0 0 1 6 0"/>'
+  };
+  function ic(n) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || ICONS.roas) + "</svg>";
+  }
+
+  /* ---------------- المؤشرات ---------------- */
+  function delta(cur, prev, invert) {
+    if (!prev) return { txt: "—", cls: "" };
+    var p = (cur - prev) / prev * 100;
+    var up = p >= 0;
+    var good = invert ? !up : up;
+    return { txt: (up ? "+" : "") + n0(p) + "٪ عن المدة السابقة", cls: good ? "up" : "down" };
+  }
+
+  function renderKpis() {
+    var t = totals(S.days), p = totals(S.days, 1);
+    var d = dailyTotals(S.days).slice(-14);
+    var cards = [
+      { k: "المصروف", v: n0(t.spend), u: "ج.م", dd: delta(t.spend, p.spend, true), i: "wallet", c: "var(--indigo)", s: d.map(function (x) { return x.spend; }) },
+      { k: "الإيراد", v: n0(t.rev), u: "ج.م", dd: delta(t.rev, p.rev, false), i: "cash", c: "var(--cyan)", s: d.map(function (x) { return x.rev; }) },
+      { k: "ROAS", v: n2(t.roas), u: "×", dd: delta(t.roas, p.roas, false), i: "roas", c: "var(--gold)", s: d.map(function (x) { return x.spend ? x.rev / x.spend : 0; }) },
+      { k: "التحويلات", v: n0(t.conv), u: "طلب", dd: delta(t.conv, p.conv, false), i: "conv", c: "var(--cyan)", s: d.map(function (x) { return x.rev; }) },
+      { k: "تكلفة التحويل", v: n0(t.cpa), u: "ج.م", dd: delta(t.cpa, p.cpa, true), i: "cpa", c: "var(--amber)", s: d.map(function (x) { return x.spend; }) },
+      { k: "نسبة النقر CTR", v: n2(t.ctr * 100), u: "٪", dd: delta(t.ctr, p.ctr, false), i: "ctr", c: "var(--indigo2)", s: d.map(function (x) { return x.rev; }) },
+      { k: "تكلفة الألف ظهور", v: n0(t.cpm), u: "ج.م", dd: delta(t.cpm, p.cpm, true), i: "cpm", c: "var(--amber)", s: d.map(function (x) { return x.spend; }) },
+      { k: "متوسط قيمة الطلب", v: n0(t.aov), u: "ج.م", dd: delta(t.aov, p.aov, false), i: "aov", c: "var(--gold2)", s: d.map(function (x) { return x.rev; }) }
+    ];
+    document.getElementById("kpis").innerHTML = cards.map(function (c) {
+      var sp = sparkPath(c.s, 74, 26);
+      return '<div class="kpi" style="--c:' + c.c + '">' +
+        '<div class="k">' + ic(c.i) + esc(c.k) + "</div>" +
+        '<div class="v num">' + c.v + "<small>" + c.u + "</small></div>" +
+        '<div class="d ' + c.dd.cls + '"><span>' + (c.dd.cls ? c.dd.txt : "أول مدة — مفيش مقارنة") + "</span></div>" +
+        '<svg class="spark" viewBox="0 0 74 26" preserveAspectRatio="none"><path d="' + sp + '" fill="none" stroke="' + c.c + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/></svg>' +
+        "</div>";
+    }).join("");
+  }
+
+  /* ---------------- الرسم البياني ---------------- */
+  var chartData = [];
+  function renderChart() {
+    var data = dailyTotals(S.days);
+    chartData = data;
+    var cw = Math.round(document.getElementById("chartWrap").clientWidth || 860);
+    var W = Math.max(320, cw), H = cw < 520 ? 200 : 268, padL = 10, padR = cw < 520 ? 44 : 52, padT = 16, padB = cw < 520 ? 26 : 30;
+    var iw = W - padL - padR, ih = H - padT - padB;
+    var max = 1;
+    data.forEach(function (d) { max = Math.max(max, d.spend, d.rev); });
+    max = Math.ceil(max / 500) * 500 || 1;
+    var step = iw / data.length;
+    var bw = Math.max(3, Math.min(13, step * 0.3));
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="المصروف والإيراد يوم بيوم">';
+    svg += '<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9b4ff"/><stop offset="1" stop-color="#6b7bf0"/></linearGradient>' +
+      '<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cf0cf"/><stop offset="1" stop-color="#2bbfae"/></linearGradient></defs>';
+    for (var g = 0; g <= 4; g++) {
+      var y = padT + ih - (g / 4) * ih;
+      svg += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (padL + iw) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,255,255,.07)" stroke-width="1"/>';
+      svg += '<text x="' + (W - 4) + '" y="' + (y + 4).toFixed(1) + '" fill="#6d7a90" font-size="10.5" text-anchor="start" font-family="Noto Sans Arabic,system-ui">' + kfmt(max * g / 4) + "</text>";
+    }
+    var dense = (window.innerWidth || 1200) < 700;
+    var labelEvery = Math.ceil(data.length / (dense ? 3 : 6));
+    data.forEach(function (d, i) {
+      var x = padL + i * step + step * 0.15;
+      var hs = (d.spend / max) * ih;
+      var hr = (d.rev / max) * ih;
+      svg += '<rect x="' + x.toFixed(1) + '" y="' + (padT + ih - hs).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, hs).toFixed(1) + '" rx="2" fill="url(#gs)"/>';
+      svg += '<rect x="' + (x + bw + 1.5).toFixed(1) + '" y="' + (padT + ih - hr).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, hr).toFixed(1) + '" rx="2" fill="url(#gr)" opacity=".92"/>';
+      if (i % labelEvery === 0 || i === data.length - 1) {
+        svg += '<text x="' + (x + bw).toFixed(1) + '" y="' + (H - 9) + '" fill="#6d7a90" font-size="10" text-anchor="middle" font-family="Noto Sans Arabic,system-ui">' + dateLabel(d.key).replace(" ", " ") + "</text>";
+      }
+      svg += '<rect class="hit" data-i="' + i + '" x="' + (padL + i * step).toFixed(1) + '" y="' + padT + '" width="' + step.toFixed(1) + '" height="' + ih + '" fill="transparent"/>';
+    });
+    svg += "</svg>";
+    var wrap = document.getElementById("chartWrap");
+    wrap.innerHTML = '<div class="tip" id="tip"></div>' + svg;
+    document.getElementById("chartNote").textContent = arNum(data.length) + " يوم · " + dateLabel(data[0].key) + " — " + dateLabel(data[data.length - 1].key);
+    bindTip();
+  }
+
+  function bindTip() {
+    var wrap = document.getElementById("chartWrap");
+    var tip = document.getElementById("tip");
+    wrap.addEventListener("mousemove", function (e) {
+      var hit = e.target.closest(".hit");
+      if (!hit) { tip.style.opacity = 0; return; }
+      var i = +hit.getAttribute("data-i"), d = chartData[i];
+      if (!d) return;
+      var roas = d.spend ? d.rev / d.spend : 0;
+      tip.innerHTML = "<b>" + dateLabel(d.key) + "</b>" +
+        '<div class="r"><span><i style="background:#7c8cff"></i>مصروف</span><span>' + n0(d.spend) + " ج.م</span></div>" +
+        '<div class="r"><span><i style="background:#38d6c4"></i>إيراد</span><span>' + n0(d.rev) + " ج.م</span></div>" +
+        '<div class="r"><span>ROAS</span><span>' + n2(roas) + "×</span></div>";
+      var r = wrap.getBoundingClientRect();
+      tip.style.opacity = 1;
+      tip.style.left = (e.clientX - r.left) + "px";
+      tip.style.top = (e.clientY - r.top - 6) + "px";
+    });
+    wrap.addEventListener("mouseleave", function () { tip.style.opacity = 0; });
+  }
+
+  /* ---------------- الدونات + المنصات ---------------- */
+  function renderDonut() {
+    var pt = platTotals(S.days);
+    var total = PKEYS.reduce(function (s, k) { return s + pt[k].spend; }, 0) || 1;
+    var R = 60, C = 2 * Math.PI * R, off = 0;
+    var svg = '<svg viewBox="0 0 150 150" aria-label="توزيع المصروف على المنصات">' +
+      '<circle cx="75" cy="75" r="' + R + '" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="18"/>';
+    PKEYS.forEach(function (k) {
+      var share = pt[k].spend / total;
+      if (share <= 0) return;
+      var len = share * C;
+      svg += '<circle cx="75" cy="75" r="' + R + '" fill="none" stroke="' + PLATFORMS[k].color + '" stroke-width="18" stroke-linecap="butt" ' +
+        'stroke-dasharray="' + len.toFixed(2) + " " + (C - len).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 75 75)"/>';
+      off += len;
+    });
+    svg += '<text x="75" y="72" text-anchor="middle" fill="#eaeef7" font-size="17" font-weight="700" font-family="Noto Kufi Arabic,system-ui">' + kfmt(total) + "</text>" +
+      '<text x="75" y="90" text-anchor="middle" fill="#6d7a90" font-size="10.5" font-family="Noto Sans Arabic,system-ui">ج.م مصروف</text></svg>';
+
+    var rows = '<div class="plist">' + PKEYS.map(function (k) {
+      var p = PLATFORMS[k], share = pt[k].spend / total * 100;
+      return '<div class="prow"><i style="background:' + p.color + '"></i><span class="nm">' + esc(p.name) + "</span>" +
+        '<span class="vl">' + n0(pt[k].spend) + "</span>" +
+        '<span class="pc">' + n0(share) + "٪</span>" +
+        '<span class="pc" style="color:' + (pt[k].roas >= 3 ? "#6fe6c3" : pt[k].roas >= 1.8 ? "#f4d78a" : "#ff9ea4") + '">' + n1(pt[k].roas) + "×</span></div>";
+    }).join("") + "</div>";
+    document.getElementById("donutBox").innerHTML = svg + rows;
+
+    // مؤشر الصرف مقابل ميزانية الشهر
+    var now = new Date(), mtd = 0;
+    S.campaigns.forEach(function (c) {
+      c.series.forEach(function (r) {
+        var d = new Date(r.t);
+        if (d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()) mtd += r.spend;
+      });
+    });
+    var mb = S.monthBudget || 1, used = Math.min(100, mtd / mb * 100), over = mtd > mb;
+    var dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    var expected = (now.getDate() / dim) * 100;
+    document.getElementById("paceBox").innerHTML =
+      '<div class="hd"><span>صرف الشهر ' + n0(mtd) + " من " + n0(mb) + " ج.م</span><span>" + n0(used) + "٪</span></div>" +
+      '<div class="bar ' + (over ? "over" : "") + '"><span style="width:' + used.toFixed(1) + '%"></span></div>' +
+      '<div class="hd" style="margin-top:6px"><span>المفروض لحد النهارده ' + n0(expected) + '٪</span><span>' + (used > expected + 8 ? "الصرف أسرع من الخطة" : used < expected - 8 ? "فيه مساحة للصرف" : "على الخطة") + "</span></div>";
+  }
+
+  /* ---------------- التنبيهات ---------------- */
+  function renderAlerts() {
+    var t = totals(S.days), pt = platTotals(S.days), out = [];
+    var best = PKEYS.slice().sort(function (a, b) { return pt[b].roas - pt[a].roas; })[0];
+    var worst = PKEYS.slice().sort(function (a, b) { return pt[a].roas - pt[b].roas; })[0];
+
+    S.campaigns.forEach(function (c) {
+      var m = metrics(c, S.days, 0);
+      if (c.status === "active" && m.spend > t.spend * 0.12 && m.roas < 1.8) {
+        out.push({ t: "warn", ti: "«" + c.name + "» بتاكل ميزانية", d: "صرفت " + n0(m.spend) + " ج.م بـ ROAS " + n1(m.roas) + "×. جرّب تقلل الميزانية أو تغيّر الاستهداف." });
+      }
+      if (c.status === "paused" && m.roas >= 3) {
+        out.push({ t: "good", ti: "«" + c.name + "» موقوفة وأداؤها حلو", d: "ROAS " + n1(m.roas) + "× قبل التوقف. ممكن تشغّلها تاني." });
+      }
+      if (c.status === "active" && m.spend > 0 && m.conv === 0) {
+        out.push({ t: "bad", ti: "«" + c.name + "» بدون تحويلات", d: "صرفت " + n0(m.spend) + " ج.م بدون أي طلب. راجع صفحة الهبوط أو الجمهور." });
+      }
+      if (c.status === "active" && m.cpa > 0 && t.aov > 0 && m.cpa > t.aov * 0.6) {
+        out.push({ t: "info", ti: "تكلفة التحويل عالية في «" + c.name + "»", d: "تكلفة الطلب " + n0(m.cpa) + " ج.م مقابل متوسط قيمة طلب " + n0(t.aov) + " ج.م." });
+      }
+    });
+    if (best && pt[best].roas > 0) {
+      out.unshift({ t: "good", ti: "أفضل منصة: " + PLATFORMS[best].name, d: "ROAS " + n1(pt[best].roas) + "× بمصروف " + n0(pt[best].spend) + " ج.م. يستاهل تزود ميزانيتها." });
+    }
+    if (worst && worst !== best && pt[worst].roas > 0) {
+      out.push({ t: "warn", ti: "أضعف منصة: " + PLATFORMS[worst].name, d: "ROAS " + n1(pt[worst].roas) + "× — أقل من المتوسط " + n1(t.roas) + "×." });
+    }
+    if (!out.length) out.push({ t: "good", ti: "كل حاجة تمام", d: "مفيش حملة محتاجة تدخّل في المدة دي." });
+
+    document.getElementById("alerts").innerHTML = out.slice(0, 6).map(function (a) {
+      var icon = a.t === "good" ? '<path d="M4.5 12.5l5 5L20 6.5"/>' : a.t === "bad" ? '<path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/>' : '<path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/>';
+      return '<div class="alert ' + a.t + '"><div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">' + icon + "</svg></div>" +
+        '<div><div class="at">' + esc(a.ti) + '</div><div class="ad">' + esc(a.d) + "</div></div></div>";
+    }).join("");
+    document.getElementById("alertCount").textContent = arNum(out.length) + " ملاحظة";
+  }
+
+  /* ---------------- الجدول ---------------- */
+  function renderTable() {
+    var rows = S.campaigns.filter(function (c) {
+      if (S.filter.st !== "all" && c.status !== S.filter.st) return false;
+      if (S.filter.plat !== "all" && c.platform !== S.filter.plat) return false;
+      return true;
+    }).map(function (c) {
+      var m = metrics(c, S.days, 0);
+      return { c: c, m: m };
+    });
+    var k = S.sort.k, dir = S.sort.dir;
+    rows.sort(function (a, b) {
+      if (k === "name") return a.c.name.localeCompare(b.c.name, "ar") * dir;
+      return ((a.m[k] || 0) - (b.m[k] || 0)) * dir;
+    });
+
+    document.getElementById("crows").innerHTML = rows.map(function (r) {
+      var c = r.c, m = r.m, p = PLATFORMS[c.platform];
+      return "<tr>" +
+        '<td class="c1"><div class="cname">' + esc(c.name) + "</div><div style=\"font-size:11.5px;color:var(--ink3);margin-top:2px\">ميزانية يومية " + n0(c.budget) + " ج.م</div></td>" +
+        '<td data-label="المنصة"><span class="pf" style="background:' + p.color + '22;color:' + p.color + ';border:1px solid ' + p.color + '55">' + p.short + "</span> " + esc(p.name) + "</td>" +
+        '<td data-label="الحالة"><span class="status ' + (c.status === "active" ? "on" : "off") + '"><i></i>' + (c.status === "active" ? "شغّالة" : "موقوفة") + "</span></td>" +
+        '<td class="num" data-label="المصروف">' + n0(m.spend) + "</td>" +
+        '<td class="num" data-label="الإيراد">' + n0(m.rev) + "</td>" +
+        '<td class="num roas ' + (m.spend ? roasClass(m.roas) : "") + '" data-label="ROAS">' + (m.spend ? n1(m.roas) + "×" : "—") + "</td>" +
+        '<td class="num" data-label="التحويلات">' + n0(m.conv) + "</td>" +
+        '<td class="num" data-label="تكلفة التحويل">' + (m.conv ? n0(m.cpa) : "—") + "</td>" +
+        '<td class="acts-cell"><div class="rowacts">' +
+        '<button class="iconbtn" data-edit="' + c.id + '" title="تعديل" aria-label="تعديل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16.5 3.6a2.2 2.2 0 0 1 3.1 3.1L8 18.3l-4.3 1.2L5 15.2 16.5 3.6z"/></svg></button>' +
+        '<button class="iconbtn" data-toggle="' + c.id + '" title="' + (c.status === "active" ? "إيقاف" : "تشغيل") + '" aria-label="' + (c.status === "active" ? "إيقاف" : "تشغيل") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">' + (c.status === "active" ? '<path d="M9 5v14M15 5v14"/>' : '<path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8a1 1 0 0 0 0-1.7L9.6 4.3A1 1 0 0 0 8 5.2z"/>') + "</svg></button>" +
+        '<button class="iconbtn" data-del="' + c.id + '" title="حذف" aria-label="حذف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M9.5 7V4.6h5V7M6.5 7l1 13h9l1-13"/></svg></button>' +
+        "</div></td></tr>";
+    }).join("");
+
+    var active = S.campaigns.filter(function (c) { return c.status === "active"; }).length;
+    document.getElementById("campCount").textContent = arNum(S.campaigns.length) + " حملة · " + arNum(active) + " شغّالة";
+    document.getElementById("filterNote").textContent = arNum(rows.length) + " ظاهرة";
+  }
+
+  /* ---------------- توزيع الميزانية ---------------- */
+  var alloc = null;
+  function suggest(budget) {
+    var pt = platTotals(S.days);
+    var weights = PKEYS.map(function (k) { return Math.pow(Math.max(pt[k].roas, 0.7), 1.6) * (pt[k].spend > 0 ? 1 : 0.4); });
+    var sumw = weights.reduce(function (a, b) { return a + b; }, 0) || 1;
+    var p = weights.map(function (w) { return Math.round(w / sumw * 100); });
+    var diff = 100 - p.reduce(function (a, b) { return a + b; }, 0);
+    p[0] += diff;
+    return p;
+  }
+  function renderAlloc() {
+    var budget = S.monthBudget || 60000;
+    document.getElementById("allocBudget").value = budget;
+    if (!alloc) alloc = suggest(budget);
+    var pt = platTotals(S.days);
+    var box = document.getElementById("sliders");
+    box.innerHTML = PKEYS.map(function (k, i) {
+      var p = PLATFORMS[k];
+      return '<div class="slider"><div class="hd"><i style="background:' + p.color + '"></i><span>' + esc(p.name) + "</span>" +
+        '<span class="v" id="av_' + k + '">' + n0(budget * alloc[i] / 100) + " ج.م</span>" +
+        '<span class="pc" id="ap_' + k + '">' + alloc[i] + "٪</span></div>" +
+        '<input type="range" min="0" max="100" step="1" value="' + alloc[i] + '" data-plat="' + k + '" data-i="' + i + '"></div>';
+    }).join("");
+    updateProjection();
+  }
+  function updateProjection() {
+    var budget = Number(document.getElementById("allocBudget").value) || 0;
+    var pt = platTotals(S.days);
+    var rev = 0;
+    PKEYS.forEach(function (k, i) {
+      var amount = budget * alloc[i] / 100;
+      var el1 = document.getElementById("av_" + k), el2 = document.getElementById("ap_" + k);
+      if (el1) el1.textContent = n0(amount) + " ج.م";
+      if (el2) el2.textContent = alloc[i] + "٪";
+      rev += amount * (pt[k].roas || 0);
+    });
+    document.getElementById("projRev").innerHTML = n0(rev) + " <small>ج.م / شهر</small>";
+    document.getElementById("projRoas").innerHTML = (budget ? n2(rev / budget) : "0") + " <small>× على الميزانية</small>";
+  }
+  function onSlider(e) {
+    var inp = e.target.closest('input[type="range"]');
+    if (!inp) return;
+    var i = +inp.getAttribute("data-i");
+    var v = Math.max(0, Math.min(100, +inp.value));
+    var others = PKEYS.map(function (_, j) { return j; }).filter(function (j) { return j !== i; });
+    var othersSum = others.reduce(function (s, j) { return s + alloc[j]; }, 0);
+    var rest = 100 - v;
+    alloc[i] = v;
+    if (othersSum === 0) {
+      others.forEach(function (j) { alloc[j] = Math.round(rest / others.length); });
+    } else {
+      others.forEach(function (j) { alloc[j] = Math.round(alloc[j] / othersSum * rest); });
+    }
+    var drift = 100 - alloc.reduce(function (a, b) { return a + b; }, 0);
+    alloc[others[0]] = Math.max(0, alloc[others[0]] + drift);
+    others.forEach(function (j) {
+      var el = document.querySelector('input[data-i="' + j + '"]');
+      if (el) el.value = alloc[j];
+    });
+    updateProjection();
+  }
+
+  var rzT = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(rzT);
+    rzT = setTimeout(function () { renderChart(); }, 200);
+  });
+
+  function renderAll() {
+    renderKpis(); renderChart(); renderDonut(); renderAlerts(); renderTable(); renderAlloc();
+    document.querySelectorAll("#rangeSeg button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(+b.getAttribute("data-days") === S.days));
+    });
+    document.querySelectorAll("#statusSeg button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-st") === S.filter.st));
+    });
+    document.getElementById("platFilter").value = S.filter.plat;
+  }
+  /* ---------------- النافذة ---------------- */
+  var scrim = document.getElementById("scrim");
+  function openSheet(title, body, foot) {
+    document.getElementById("sheetTitle").textContent = title;
+    document.getElementById("sheetBody").innerHTML = body;
+    document.getElementById("sheetFoot").innerHTML = foot || "";
+    scrim.classList.add("open");
+    var f = document.querySelector("#sheetBody input,#sheetBody select");
+    if (f) setTimeout(function () { f.focus(); }, 60);
+  }
+  function closeSheet() { scrim.classList.remove("open"); document.getElementById("sheetBody").innerHTML = ""; }
+  document.getElementById("sheetClose").addEventListener("click", closeSheet);
+  scrim.addEventListener("click", function (e) { if (e.target === scrim) closeSheet(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+
+  function platOptions(sel) {
+    return PKEYS.map(function (k) { return '<option value="' + k + '"' + (k === sel ? " selected" : "") + ">" + esc(PLATFORMS[k].name) + "</option>"; }).join("");
+  }
+
+  function campaignForm(c, isNew) {
+    var body =
+      '<div class="field"><label for="cfName">اسم الحملة</label><input class="inp" id="cfName" value="' + esc(c ? c.name : "") + '" placeholder="مثال: عروض الجمعة البيضاء"></div>' +
+      '<div class="row2">' +
+      '<div class="field"><label for="cfPlat">المنصة</label><select class="inp" id="cfPlat">' + platOptions(c ? c.platform : "meta") + "</select></div>" +
+      '<div class="field"><label for="cfBudget">الميزانية اليومية (ج.م)</label><input class="inp" id="cfBudget" type="number" min="0" step="10" value="' + (c ? c.budget : 250) + '"></div>' +
+      "</div>" +
+      '<div class="field"><label for="cfStatus">الحالة</label><select class="inp" id="cfStatus">' +
+      '<option value="active"' + (!c || c.status === "active" ? " selected" : "") + ">شغّالة</option>" +
+      '<option value="paused"' + (c && c.status === "paused" ? " selected" : "") + ">موقوفة</option></select></div>" +
+      (isNew ?
+        '<div class="row2">' +
+        '<div class="field"><label for="cfSpend">إجمالي المصروف (اختياري)</label><input class="inp" id="cfSpend" type="number" min="0" step="100" placeholder="0"></div>' +
+        '<div class="field"><label for="cfRev">إجمالي الإيراد (اختياري)</label><input class="inp" id="cfRev" type="number" min="0" step="100" placeholder="0"></div>' +
+        "</div>" +
+        '<div class="field"><div class="hint">لو سيبتهم فاضيين، الحملة هتظهر بأرقام صفر لحد ما تجمع بيانات. لو كتبت أرقام، التطبيق هيوزّعها على آخر ٣٠ يوم بشكل تقريبي.</div></div>'
+        : '<div class="field"><div class="hint">الميزانية اليومية بتتحسب منها أرقام الصرف في المدة الجديدة.</div></div>');
+
+    openSheet(isNew ? "حملة جديدة" : "تعديل الحملة", body,
+      '<button class="btn indigo" id="cfSave">' + (isNew ? "إضافة الحملة" : "حفظ") + '</button><button class="btn ghost" id="cfNo">إلغاء</button>');
+
+    document.getElementById("cfNo").addEventListener("click", closeSheet);
+    document.getElementById("cfSave").addEventListener("click", function () {
+      var name = (document.getElementById("cfName").value || "").trim();
+      if (!name) { document.getElementById("cfName").focus(); return; }
+      var plat = document.getElementById("cfPlat").value;
+      var budget = Math.max(0, Number(document.getElementById("cfBudget").value) || 0);
+      var status = document.getElementById("cfStatus").value;
+
+      if (isNew) {
+        var spend = Math.max(0, Number(document.getElementById("cfSpend").value) || 0);
+        var rev = Math.max(0, Number(document.getElementById("cfRev").value) || 0);
+        var c2 = {
+          id: "c" + Math.random().toString(36).slice(2, 8), name: name, platform: plat, status: status,
+          budget: budget, roas: spend && rev ? rev / spend : 2.5
+        };
+        if (spend > 0) c2.budget = Math.max(10, Math.round(spend / 30));
+        c2.series = buildSeries(c2, mulberry32(Math.floor(Math.random() * 1e9)));
+        S.campaigns.push(c2);
+        toast("تمت إضافة الحملة");
+      } else {
+        var c3 = S.campaigns.filter(function (x) { return x.id === c.id; })[0];
+        c3.name = name; c3.platform = plat; c3.budget = budget; c3.status = status;
+        toast("تم حفظ التعديلات");
+      }
+      save(); renderAll(); closeSheet();
+    });
+  }
+
+  function confirmSheet(title, text, okLabel, onOk) {
+    openSheet(title, '<div class="field"><div style="color:var(--ink2);font-size:13.5px;line-height:1.8">' + esc(text) + "</div></div>",
+      '<button class="btn danger" id="cfOk">' + esc(okLabel) + '</button><button class="btn ghost" id="cfNo2">إلغاء</button>');
+    document.getElementById("cfNo2").addEventListener("click", closeSheet);
+    document.getElementById("cfOk").addEventListener("click", function () { closeSheet(); onOk(); });
+  }
+
+  /* ---------------- الأحداث ---------------- */
+  document.getElementById("btnNew").addEventListener("click", function () { campaignForm(null, true); });
+
+  document.getElementById("rangeSeg").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-days]");
+    if (!b) return;
+    S.days = +b.getAttribute("data-days");
+    alloc = null; save(); renderAll(); toast("المدة: آخر " + arNum(S.days) + " يوم");
+  });
+
+  document.getElementById("statusSeg").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-st]");
+    if (!b) return;
+    S.filter.st = b.getAttribute("data-st"); save(); renderAll();
+  });
+
+  document.getElementById("platFilter").addEventListener("change", function () {
+    S.filter.plat = this.value; save(); renderTable();
+  });
+
+  document.querySelector("thead").addEventListener("click", function (e) {
+    var th = e.target.closest("th[data-sort]");
+    if (!th) return;
+    var k = th.getAttribute("data-sort");
+    if (S.sort.k === k) S.sort.dir = -S.sort.dir;
+    else { S.sort.k = k; S.sort.dir = -1; }
+    save(); renderTable();
+  });
+
+  document.getElementById("crows").addEventListener("click", function (e) {
+    var ed = e.target.closest("[data-edit]");
+    if (ed) {
+      var c = S.campaigns.filter(function (x) { return x.id === ed.getAttribute("data-edit"); })[0];
+      if (c) campaignForm(c, false);
+      return;
+    }
+    var tg = e.target.closest("[data-toggle]");
+    if (tg) {
+      var c2 = S.campaigns.filter(function (x) { return x.id === tg.getAttribute("data-toggle"); })[0];
+      if (!c2) return;
+      c2.status = c2.status === "active" ? "paused" : "active";
+      save(); renderAll(); toast(c2.status === "active" ? "تم تشغيل «" + c2.name + "»" : "تم إيقاف «" + c2.name + "»");
+      return;
+    }
+    var dl = e.target.closest("[data-del]");
+    if (dl) {
+      var c3 = S.campaigns.filter(function (x) { return x.id === dl.getAttribute("data-del"); })[0];
+      if (!c3) return;
+      confirmSheet("حذف الحملة", "هتتحذف «" + c3.name + "» وأرقامها من جهازك. مش هينفع نرجّعها.", "احذف الحملة", function () {
+        S.campaigns = S.campaigns.filter(function (x) { return x.id !== c3.id; });
+        save(); renderAll(); toast("تم حذف الحملة");
+      });
+    }
+  });
+
+  document.getElementById("allocBudget").addEventListener("input", function () {
+    S.monthBudget = Math.max(0, Number(this.value) || 0);
+    save(); updateProjection(); renderDonut();
+  });
+  document.getElementById("sliders").addEventListener("input", onSlider);
+  document.getElementById("allocReset").addEventListener("click", function () {
+    alloc = suggest(Number(document.getElementById("allocBudget").value) || 0);
+    renderAlloc(); toast("اقتراح جديد جاهز");
+  });
+  document.getElementById("allocApply").addEventListener("click", function () {
+    var budget = Math.max(0, Number(document.getElementById("allocBudget").value) || 0);
+    S.monthBudget = budget;
+    S.allocation = alloc.slice();
+    // نوزّع الميزانية على الميزانيات اليومية للحملات الشغّالة
+    var pt = platTotals(S.days);
+    PKEYS.forEach(function (k, i) {
+      var platBudget = budget * alloc[i] / 100;
+      var camps = S.campaigns.filter(function (c) { return c.platform === k && c.status === "active"; });
+      if (!camps.length) return;
+      var totalSpend = camps.reduce(function (s, c) { return s + (metrics(c, S.days, 0).spend || 0); }, 0) || camps.length;
+      camps.forEach(function (c) {
+        var share = totalSpend ? (metrics(c, S.days, 0).spend / totalSpend) : 1 / camps.length;
+        c.budget = Math.max(0, Math.round(platBudget / 30 * share));
+      });
+    });
+    save(); renderAll();
+    toast("تم اعتماد التوزيع وتحديث الميزانيات اليومية");
+  });
+
+  /* ---------------- بداية ---------------- */
+  if ([7, 14, 30].indexOf(S.days) < 0) S.days = 30;
+  if (!S.filter) S.filter = { st: "all", plat: "all" };
+  if (!S.sort) S.sort = { k: "spend", dir: -1 };
+  renderAll();
+})();
+
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>
